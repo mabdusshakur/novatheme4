@@ -134,6 +134,24 @@
 {% if store.scope %}
     <salla-scopes selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
 {% endif %}
+    <!-- Molla Plugins JS File -->
+    <script src="{{ 'molla-assets/js/jquery.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/bootstrap.bundle.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/jquery.hoverIntent.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/jquery.waypoints.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/superfish.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/owl.carousel.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/imagesloaded.pkgd.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/isotope.pkgd.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/wNumb.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/nouislider.min.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/bootstrap-input-spinner.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/jquery.magnific-popup.min.js' | asset }}"></script>
+
+    <!-- Molla Main JS File -->
+    <script src="{{ 'molla-assets/js/main.js' | asset }}"></script>
+    <script src="{{ 'molla-assets/js/demos/demo-21.js' | asset }}"></script>
+
 {% block scripts %}{% endblock %}
 </body>
 </html>
