@@ -58,10 +58,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{ theme.settings.set('placeholder', 'images/placeholder.png') }}
 
-    <script defer data-cfasync="false" crossorigin="anonymous" src="product-card.js"></script>
-    <script defer src="main-menu.js"></script>
+    <script defer data-cfasync="false" crossorigin="anonymous" src="{{ 'product-card.js'|asset }}"></script>
+    <script defer src="{{ 'main-menu.js'|asset }}"></script>
     {% if theme.settings.get('enable_add_product_toast', true) %}
-        <script defer src="add-product-toast.js"></script>
+        <script defer src="{{ 'add-product-toast.js'|asset }}"></script>
     {% endif %}
 
     {% block head_scripts %}{% endblock %}
@@ -78,15 +78,17 @@
     {% hook 'head:start' %}
     {% hook head %}
     {% block styles %}{% endblock %}
-    <link rel="stylesheet" href="app.css">
-    <link rel="stylesheet" href="molla-assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="molla-assets/css/plugins/owl-carousel/owl.carousel.css">
-    <link rel="stylesheet" href="molla-assets/css/plugins/magnific-popup/magnific-popup.css">
-    <link rel="stylesheet" href="molla-assets/css/style.css">
-    <link rel="stylesheet" href="molla-assets/css/skins/skin-demo-21.css">
-    <link rel="stylesheet" href="molla-assets/css/demos/demo-21.css">
+    <link rel="stylesheet" href="{{ 'app.css' | asset }}">
     <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
     <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
+    
+    {# Molla CSS - loaded via asset filter for proper Salla handling #}
+    <link rel="stylesheet" href="{{ 'molla-assets/css/bootstrap.min.css' | asset }}">
+    <link rel="stylesheet" href="{{ 'molla-assets/css/plugins/owl-carousel/owl.carousel.css' | asset }}">
+    <link rel="stylesheet" href="{{ 'molla-assets/css/plugins/magnific-popup/magnific-popup.css' | asset }}">
+    <link rel="stylesheet" href="{{ 'molla-assets/css/style.css' | asset }}">
+    <link rel="stylesheet" href="{{ 'molla-assets/css/skins/skin-demo-21.css' | asset }}">
+    <link rel="stylesheet" href="{{ 'molla-assets/css/demos/demo-21.css' | asset }}">
     
     <style>
         :root {
@@ -122,7 +124,7 @@
 {% if theme.settings.get('enable_add_product_toast', true) %}
     <salla-add-product-toast></salla-add-product-toast>
 {% endif %}
-<script defer crossorigin="anonymous" src="app.js"></script>
+<script defer crossorigin="anonymous" src="{{ 'app.js' | asset }}"></script>
 
 {# Twilight Components #}
 <salla-offer-modal></salla-offer-modal>
@@ -134,23 +136,22 @@
 {% if store.scope %}
     <salla-scopes selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
 {% endif %}
-    <!-- Molla Plugins JS File -->
-    <script src="molla-assets/js/jquery.min.js"></script>
-    <script src="molla-assets/js/bootstrap.bundle.min.js"></script>
-    <script src="molla-assets/js/jquery.hoverIntent.min.js"></script>
-    <script src="molla-assets/js/jquery.waypoints.min.js"></script>
-    <script src="molla-assets/js/superfish.min.js"></script>
-    <script src="molla-assets/js/owl.carousel.min.js"></script>
-    <script src="molla-assets/js/imagesloaded.pkgd.min.js"></script>
-    <script src="molla-assets/js/isotope.pkgd.min.js"></script>
-    <script src="molla-assets/js/wNumb.js"></script>
-    <script src="molla-assets/js/nouislider.min.js"></script>
-    <script src="molla-assets/js/bootstrap-input-spinner.js"></script>
-    <script src="molla-assets/js/jquery.magnific-popup.min.js"></script>
 
-    <!-- Molla Main JS File -->
-    <script src="molla-assets/js/main.js"></script>
-    <script src="molla-assets/js/demos/demo-21.js"></script>
+{# Molla JS - loaded via asset filter for proper Salla handling #}
+<script src="{{ 'molla-assets/js/jquery.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/bootstrap.bundle.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/jquery.hoverIntent.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/jquery.waypoints.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/superfish.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/owl.carousel.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/imagesloaded.pkgd.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/isotope.pkgd.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/wNumb.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/nouislider.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/bootstrap-input-spinner.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/jquery.magnific-popup.min.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/main.js' | asset }}"></script>
+<script src="{{ 'molla-assets/js/demos/demo-21.js' | asset }}"></script>
 
 {% block scripts %}{% endblock %}
 </body>

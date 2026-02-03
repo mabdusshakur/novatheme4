@@ -7,70 +7,7 @@
 #}
 {% extends "layouts.master" %}
 {% block content %}
-<div class="page-wrapper">
-    <div class="main">
-        {# 
-            All sections are now fully dynamic via CMS components!
-            Go to Theme Editor > Home Page to add:
-            - Molla Hero Slider (سلايدر مولا الرئيسي)
-            - Molla Banners Grid (بنرات مولا)
-            - Molla Wide Banner (بنر مولا عريض)
-            - Molla Newsletter (نشرة مولا البريدية)
-            - Featured Products (منتجات مميزة)
-            - Products Slider (سلايدر المنتجات)
-            - And more...
-        #}
-
-        {# Dynamic CMS Components - All managed from Salla Dashboard #}
-        <div class="molla-home-components">
-            {% component home %}
-        </div>
-
-        {# Brands Section - Uses store's actual brands #}
-        <div class="container mt-4">
-            {% component 'home.brands' %}
-        </div>
-
-        {# Latest Products - Fetches real products from store #}
-        <div class="container mt-4">
-            <div class="heading heading-flex mb-3">
-                <div class="heading-left">
-                    <h2 class="title">{{ 'أحدث المنتجات' | trans }}</h2>
-                </div>
-                <div class="heading-right">
-                    <a href="{{ store.url }}" class="title-link">{{ 'عرض الكل' | trans }} <i class="icon-long-arrow-right"></i></a>
-                </div>
-            </div>
-            <salla-products-slider
-                source="latest"
-                limit="10"
-                slider-id="molla-latest">
-            </salla-products-slider>
-        </div>
-
-        {# Best Sellers - Fetches real best selling products #}
-        <div class="container mt-4">
-            <div class="heading heading-flex mb-3">
-                <div class="heading-left">
-                    <h2 class="title">{{ 'الأكثر مبيعاً' | trans }}</h2>
-                </div>
-                <div class="heading-right">
-                    <a href="{{ store.url }}" class="title-link">{{ 'عرض الكل' | trans }} <i class="icon-long-arrow-right"></i></a>
-                </div>
-            </div>
-            <salla-products-slider
-                source="sales"
-                limit="10"
-                slider-id="molla-bestsellers">
-            </salla-products-slider>
-        </div>
-
-        {# Testimonials - Uses store's actual testimonials #}
-        <div class="container mt-4">
-            {% component 'home.custom-testimonials' %}
-        </div>
-    </div>
-</div>
+    {% component home %}
 {% endblock %}
 {% block scripts %}
     <script defer src="{{ 'home.js' | asset }}"></script>
