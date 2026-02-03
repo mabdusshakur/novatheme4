@@ -19,7 +19,7 @@
           {# Language & Currency Component #}
           <div class="header-buttons">
               {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-                  <button type="button" onclick="salla.event.dispatch('localization::open')" class="btn--rounded-gray basis-0">
+                  <button type="button" onclick="salla.event.dispatch('localizati-on::open')" class="btn--rounded-gray basis-0">
                       <span>{{ user.language.name }}</span>
                       <span class="mx-1.5">|</span> <span>{{ currency.symbol }}</span>
                   </button>
@@ -54,14 +54,14 @@
                       <a class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
                         <i class="sicon-menu text-primary text-2xl"></i>
                       </a>
-                      {# <a class="navbar-brand" href="{{ store.url }}">
+                       <a class="navbar-brand" href="{{ store.url }}">
                           <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
                           {% if is_page('index') %}
                             <h1 class="sr-only">{{ store.name }}</h1>
                           {% else %}
                             <h2 class="sr-only">{{ store.name }}</h2>
                           {% endif %}
-                      </a> #}
+                      </a>
                       <custom-main-menu></custom-main-menu>
                   </div>
                   <div class="flex items-center justify-end my-2.5">

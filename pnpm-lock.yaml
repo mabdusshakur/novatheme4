@@ -37,14 +37,14 @@ importers:
         specifier: ^7.28.5
         version: 7.28.5(@babel/core@7.28.6)
       '@salla.sa/twilight':
-        specifier: ^2.14.313
-        version: 2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
+        specifier: ^2.14.345
+        version: 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
       '@salla.sa/twilight-components':
-        specifier: ^2.14.313
-        version: 2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
+        specifier: ^2.14.345
+        version: 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
       '@salla.sa/twilight-tailwind-theme':
-        specifier: ^2.14.313
-        version: 2.14.313
+        specifier: ^2.14.345
+        version: 2.14.345
       '@tailwindcss/forms':
         specifier: ^0.5.11
         version: 0.5.11(tailwindcss@3.4.19(yaml@2.7.0))
@@ -940,36 +940,42 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [arm]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-arm-musl@2.5.4':
     resolution: {integrity: sha512-kGO8RPvVrcAotV4QcWh8kZuHr9bXi9a3bSZw7kFarYR0+fGliU7hd/zevhjw8fnvIKG3J9EO5G6sXNGCSNMYPQ==}
     engines: {node: '>= 10.0.0'}
     cpu: [arm]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-linux-arm64-glibc@2.5.4':
     resolution: {integrity: sha512-KU75aooXhqGFY2W5/p8DYYHt4hrjHZod8AhcGAmhzPn/etTa+lYCDB2b1sJy3sWJ8ahFVTdy+EbqSBvMx3iFlw==}
     engines: {node: '>= 10.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-arm64-musl@2.5.4':
     resolution: {integrity: sha512-Qx8uNiIekVutnzbVdrgSanM+cbpDD3boB1f8vMtnuG5Zau4/bdDbXyKwIn0ToqFhIuob73bcxV9NwRm04/hzHQ==}
     engines: {node: '>= 10.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-linux-x64-glibc@2.5.4':
     resolution: {integrity: sha512-UYBQvhYmgAv61LNUn24qGQdjtycFBKSK3EXr72DbJqX9aaLbtCOO8+1SkKhD/GNiJ97ExgcHBrukcYhVjrnogA==}
     engines: {node: '>= 10.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-x64-musl@2.5.4':
     resolution: {integrity: sha512-YoRWCVgxv8akZrMhdyVi6/TyoeeMkQ0PGGOf2E4omODrvd1wxniXP+DBynKoHryStks7l+fDAMUBRzqNHrVOpg==}
     engines: {node: '>= 10.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-win32-arm64@2.5.4':
     resolution: {integrity: sha512-iby+D/YNXWkiQNYcIhg8P5hSjzXEHaQrk2SLrWOUD7VeC4Ohu0WQvmV+HDJokZVJ2UjJ4AGXW3bx7Lls9Ln4TQ==}
@@ -993,20 +999,20 @@ packages:
     resolution: {integrity: sha512-WYa2tUVV5HiArWPB3ydlOc4R2ivq0IDrlqhMi3l7mVsFEXNcTfxYFPIHXHXIh/ca/y/V5N4E1zecyxdIBjYnkQ==}
     engines: {node: '>= 10.0.0'}
 
-  '@salla.sa/applepay@2.14.313':
-    resolution: {integrity: sha512-V4BH/iF36CuVBohxwBquSCltuQxFERS24+7OliGLwf+HE7B1zO+sHiYh2HvYWNaAs37wEBV0lwuVzlsyAvBj3A==}
+  '@salla.sa/applepay@2.14.345':
+    resolution: {integrity: sha512-7U3xSJsGseSPbvr0n891UmK53mcZ/xPftFmkPNZzpjsln95c9+P+Q7vdZ8Sxnr4OUGvKDp5nIjeJlodTRs7Mdg==}
 
-  '@salla.sa/base@2.14.313':
-    resolution: {integrity: sha512-iFr2olqDvmAQDMyC9pIHF4HYbAoyEDBmlGOeiilP2cwhjclUHTsjmabAs7+k8XChJRAt1ePDRtVUnHUt3ovDUw==}
+  '@salla.sa/base@2.14.345':
+    resolution: {integrity: sha512-uLsfgAcjBLABe4l7yij/KpSW8ChYzLWgQv7RswqVviHPinppAma9gyPW1KnHft/4Ha3IKdgSXI5xMd1pD+EIng==}
 
-  '@salla.sa/twilight-components@2.14.313':
-    resolution: {integrity: sha512-VFuCYSgxbRsdO+ONEQ7bjSYArJN+Gie+zE2nF4TLHcWV3s3zghrvZFJ0+8vZ51K35T0WMau5UhQCdqZxNvPPTg==}
+  '@salla.sa/twilight-components@2.14.345':
+    resolution: {integrity: sha512-4T0RVQ+omj35w1C6ZEnjibqH3ErzB6ueWs/wugekCe6F8iBZayNmen/0ffkCEqVOIwRPdkNQN91ADyN+/U2IOQ==}
 
-  '@salla.sa/twilight-tailwind-theme@2.14.313':
-    resolution: {integrity: sha512-chH7QgvWdd/BYieF/O7lq7pLkiKANBoFQOU070WTTqys85ifEY5Ob9+0VaEfcLZPeVoEtgZVrMA68vx1Rn8RrQ==}
+  '@salla.sa/twilight-tailwind-theme@2.14.345':
+    resolution: {integrity: sha512-UUCB+5Qj/iLT7ARen6n1F5qxqcZSP5khQOdjzbU0FWQ9hlkfCt1dG1RXVVCcay/89h1esKvj96AAkXsu/0tvkw==}
 
-  '@salla.sa/twilight@2.14.313':
-    resolution: {integrity: sha512-RViS2TiMLHLuKjv+sPQl6l4NYV+WabroT3CtSO/Flzfo4ubNzKVZdv7zC4mwopt9o6XDG6+iFWLLokY83Sb/uQ==}
+  '@salla.sa/twilight@2.14.345':
+    resolution: {integrity: sha512-3HdqpC4oxvRX02JT+9vAhl2wIWPjrwACaiPvEEc03KEF/XpwFR4wTuqsmdgw81ibtrgm9M8plzIrLKfxTdKnAA==}
     peerDependencies:
       webpack: ^4 || ^5
 
@@ -4075,24 +4081,24 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.5.4
     optional: true
 
-  '@salla.sa/applepay@2.14.313':
+  '@salla.sa/applepay@2.14.345':
     dependencies:
       axios: 1.13.2
     transitivePeerDependencies:
       - debug
 
-  '@salla.sa/base@2.14.313':
+  '@salla.sa/base@2.14.345':
     dependencies:
       '@types/applepayjs': 14.0.9
       eventemitter2: 6.4.9
       lodash: 4.17.21
       store: 2.0.12
 
-  '@salla.sa/twilight-components@2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
+  '@salla.sa/twilight-components@2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
     dependencies:
-      '@salla.sa/applepay': 2.14.313
-      '@salla.sa/twilight': 2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
-      '@salla.sa/twilight-tailwind-theme': 2.14.313
+      '@salla.sa/applepay': 2.14.345
+      '@salla.sa/twilight': 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
+      '@salla.sa/twilight-tailwind-theme': 2.14.345
       '@types/node': 20.19.27
       animejs: 3.2.2
       filepond: 4.32.10
@@ -4116,12 +4122,12 @@ snapshots:
       - supports-color
       - webpack
 
-  '@salla.sa/twilight-tailwind-theme@2.14.313': {}
+  '@salla.sa/twilight-tailwind-theme@2.14.345': {}
 
-  '@salla.sa/twilight@2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
+  '@salla.sa/twilight@2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
     dependencies:
       '@jitsu/js': 1.10.4(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)
-      '@salla.sa/base': 2.14.313
+      '@salla.sa/base': 2.14.345
       axios: 1.13.2
       infinite-scroll: 4.0.1
       jwt-decode: 4.0.0
