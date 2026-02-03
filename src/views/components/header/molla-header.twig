@@ -1,0 +1,282 @@
+{#
+| Molla Header Component for Demo 21 Style
+| This replaces the default theme-raed header with Molla's modern header design
+#}
+
+{# Top notification bar - CMS editable #}
+{% if theme.settings.get('show_notification_bar', true) %}
+<div class="notification" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="notify-content">
+        <h3>{{ theme.settings.get('notification_text', 'شحن مجاني للطلبات فوق 200 ريال') }}</h3>
+    </div>
+    <div class="notify-action">
+        <a href="#" class="close-notification"><i class="icon-close"></i></a>
+    </div>
+</div>
+{% endif %}
+
+<header class="header header-21">
+    {# Top Header Bar #}
+    <div class="header-top">
+        <div class="container">
+            <div class="header-left">
+                {# Language/Currency switchers if enabled #}
+                {% if store.settings.is_multilingual %}
+                <div class="header-dropdown">
+                    <a href="#">{{ user.language.name }}</a>
+                    <div class="header-menu">
+                        <ul>
+                            {% for lang in store.languages %}
+                            <li><a href="{{ lang.url }}">{{ lang.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="header-right">
+                <ul class="top-menu">
+                    <li>
+                        <a href="#">{{ 'روابط' | trans }}</a>
+                        <ul>
+                            {% if store.contacts.phone %}
+                            <li><a href="tel:{{ store.contacts.phone }}"><i class="icon-phone"></i>{{ store.contacts.phone }}</a></li>
+                            {% endif %}
+                            <li><a href="{{ 'customer.account' | route }}"><i class="icon-user"></i>{{ 'حسابي' | trans }}</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    {# Main Header with Logo, Search, Cart #}
+    <div class="header-middle sticky-header">
+        <div class="container">
+            <div class="header-left">
+                {# Mobile Menu Toggle #}
+                <button class="mobile-menu-toggler" type="button" onclick="salla.event.dispatch('menu::open')">
+                    <span class="sr-only">Toggle mobile menu</span>
+                    <i class="icon-bars"></i>
+                </button>
+
+                {# Store Logo #}
+                <a href="{{ store.url }}" class="logo">
+                    <img src="{{ store.logo }}" alt="{{ store.name }}" width="120" height="35">
+                </a>
+
+                {# Main Navigation - Categories from Store #}
+                <nav class="main-nav">
+                    <ul class="menu sf-arrows">
+                        <li class="active">
+                            <a href="{{ store.url }}">{{ 'الرئيسية' | trans }}</a>
+                        </li>
+                        {% for category in store.footer.categories|slice(0,5) %}
+                        <li>
+                            <a href="{{ category.url }}">{{ category.name }}</a>
+                        </li>
+                        {% endfor %}
+                        <li>
+                            <a href="{{ 'offers' | route }}">{{ 'التخفيضات' | trans }}</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="header-right">
+                {# Search #}
+                <div class="header-search header-search-extended header-search-visible">
+                    <a href="#" class="search-toggle" role="button" onclick="salla.event.dispatch('search::open'); return false;">
+                        <i class="icon-search"></i>
+                    </a>
+                    <form action="{{ 'search' | route }}" method="get">
+                        <div class="header-search-wrapper search-wrapper-wide">
+                            <label for="q" class="sr-only">{{ 'بحث' | trans }}</label>
+                            <input type="search" class="form-control" name="q" id="q" placeholder="{{ 'ابحث عن منتج...' | trans }}" required>
+                            <button class="btn btn-primary" type="submit"><i class="icon-search"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                {# Wishlist #}
+                <a href="{{ 'wishlist' | route }}" class="wishlist-link">
+                    <i class="icon-heart-o"></i>
+                    <span class="wishlist-count">
+                        <salla-count-component source="wishlist"></salla-count-component>
+                    </span>
+                </a>
+
+                {# Cart Dropdown #}
+                <div class="dropdown cart-dropdown">
+                    <a href="{{ 'cart' | route }}" class="dropdown-toggle" aria-label="Cart">
+                        <i class="icon-shopping-cart"></i>
+                        <span class="cart-count">
+                            <salla-count-component source="cart"></salla-count-component>
+                        </span>
+                    </a>
+                </div>
+
+                {# User Account #}
+                {% if user.type == 'guest' %}
+                <a href="#" class="header-user" onclick="salla.event.dispatch('login::open'); return false;">
+                    <i class="icon-user"></i>
+                </a>
+                {% else %}
+                <a href="{{ 'customer.account' | route }}" class="header-user">
+                    <i class="icon-user"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+/* Molla Header 21 Specific Styles */
+.header-21 {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.header-21 .header-top {
+    background: #f8f9fa;
+    padding: 8px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+}
+
+.header-21 .header-middle {
+    padding: 15px 0;
+}
+
+.header-21 .logo img {
+    max-height: 45px;
+    width: auto;
+}
+
+.header-21 .main-nav .menu > li > a {
+    padding: 10px 15px;
+    font-weight: 500;
+    color: #333;
+    transition: color 0.3s;
+}
+
+.header-21 .main-nav .menu > li > a:hover,
+.header-21 .main-nav .menu > li.active > a {
+    color: var(--color-primary);
+}
+
+.header-21 .header-search-extended {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 30px;
+}
+
+.header-21 .header-search-extended .form-control {
+    border-radius: 25px 0 0 25px;
+    border: 2px solid #eee;
+    padding: 10px 20px;
+    height: 45px;
+}
+
+.header-21 .header-search-extended .btn-primary {
+    border-radius: 0 25px 25px 0;
+    height: 45px;
+    padding: 0 20px;
+}
+
+.header-21 .wishlist-link,
+.header-21 .cart-dropdown > a,
+.header-21 .header-user {
+    font-size: 22px;
+    color: #333;
+    margin-left: 20px;
+    position: relative;
+}
+
+.header-21 .wishlist-count,
+.header-21 .cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 11px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Notification bar */
+.notification {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    color: #fff;
+    position: relative;
+}
+
+.notification .notify-content h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.notification .notify-action {
+    position: absolute;
+    right: 20px;
+}
+
+.notification .notify-action a {
+    color: #fff;
+    opacity: 0.8;
+}
+
+.notification .notify-action a:hover {
+    opacity: 1;
+}
+
+/* Mobile adjustments */
+@media (max-width: 991px) {
+    .header-21 .main-nav {
+        display: none;
+    }
+    
+    .header-21 .header-search-extended {
+        display: none;
+    }
+    
+    .header-21 .mobile-menu-toggler {
+        display: flex;
+        font-size: 24px;
+        background: none;
+        border: none;
+        padding: 10px;
+        margin-inline-end: 10px;
+    }
+}
+
+@media (min-width: 992px) {
+    .header-21 .mobile-menu-toggler {
+        display: none;
+    }
+}
+</style>
+
+<script>
+// Close notification bar
+document.addEventListener('DOMContentLoaded', function() {
+    const closeBtn = document.querySelector('.close-notification');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            this.closest('.notification').style.display = 'none';
+        });
+    }
+});
+</script>
