@@ -78,11 +78,13 @@
     {% hook 'head:start' %}
     {% hook head %}
     {% block styles %}{% endblock %}
+    
+    {# Core Salla App CSS #}
     <link rel="stylesheet" href="{{ 'app.css' | asset }}">
     <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
     <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
     
-    {# Molla CSS - loaded via asset filter for proper Salla handling #}
+    {# Molla CSS Framework - loaded via asset filter #}
     <link rel="stylesheet" href="{{ 'molla-assets/css/bootstrap.min.css' | asset }}">
     <link rel="stylesheet" href="{{ 'molla-assets/css/plugins/owl-carousel/owl.carousel.css' | asset }}">
     <link rel="stylesheet" href="{{ 'molla-assets/css/plugins/magnific-popup/magnific-popup.css' | asset }}">
@@ -98,6 +100,29 @@
             --color-primary-light: {{ theme.color.lighter(0.15) }};
             --color-primary-reverse: {{ theme.color.reverse_text }};
         }
+        
+        /* Molla Theme Overrides */
+        body.molla-theme {
+            font-family: var(--font-main), sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-primary) !important;
+            border-color: var(--color-primary) !important;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark) !important;
+            border-color: var(--color-primary-dark) !important;
+        }
+        
+        .intro-slide .btn-primary {
+            background-color: var(--color-primary) !important;
+        }
+        
+        a:hover {
+            color: var(--color-primary);
+        }
     </style>
     {# tracking services, custom css feature. #}
     {% hook 'head:end' %}
@@ -112,18 +137,27 @@
     <a href="https://www.enable-javascript.com/" rel="noreferrer"
        target="_blank">To enable JavaScript on webpage</a>.
 </noscript>
-<div class="app-inner flex flex-col min-h-full">
+
+<div class="page-wrapper">
     {% hook 'body:start' %}
-    {% component 'header.header' %}
-    <main id="main-content" role="main">
-    {% block content %}{% endblock %}
+    
+    {# Molla Header - Demo 21 Style #}
+    {% component 'header.molla-header' %}
+    
+    <main class="main" id="main-content" role="main">
+        {% block content %}{% endblock %}
     </main>
-    {% component 'footer.footer' %}
+    
+    {# Molla Footer - Demo 21 Style #}
+    {% component 'footer.molla-footer' %}
 </div>
+
 {% hook 'body:end' %}
+
 {% if theme.settings.get('enable_add_product_toast', true) %}
     <salla-add-product-toast></salla-add-product-toast>
 {% endif %}
+
 <script defer crossorigin="anonymous" src="{{ 'app.js' | asset }}"></script>
 
 {# Twilight Components #}
@@ -137,7 +171,7 @@
     <salla-scopes selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
 {% endif %}
 
-{# Molla JS - loaded via asset filter for proper Salla handling #}
+{# Molla JS Framework - loaded via asset filter #}
 <script src="{{ 'molla-assets/js/jquery.min.js' | asset }}"></script>
 <script src="{{ 'molla-assets/js/bootstrap.bundle.min.js' | asset }}"></script>
 <script src="{{ 'molla-assets/js/jquery.hoverIntent.min.js' | asset }}"></script>
