@@ -1,133 +1,54 @@
 {#
 | Molla Footer Component for Demo 21 Style
-| This provides a modern footer matching the Molla template design
+| Uses Salla web components for reliable data access
 #}
 
 <footer class="footer footer-2 molla-footer">
     <div class="container">
         <hr class="mb-7">
-        <div class="row">
+        <div class="footer-content">
             {# About Widget with Logo #}
-            <div class="col-lg-4 col-md-6">
-                <div class="widget widget-about">
-                    <a href="{{ store.url }}" class="footer-logo-link">
-                        <img src="{{ store.logo }}" class="footer-logo" alt="{{ store.name }}" width="120" height="35">
-                    </a>
-                    <p>{{ store.description|default('متجرك الموثوق للتسوق الإلكتروني') }}</p>
-                    
-                    <div class="widget-about-info">
-                        {% if store.contacts.phone %}
-                        <div class="phone-info">
-                            <span class="widget-about-title">{{ 'هل لديك سؤال؟' | trans }}</span>
-                            <a href="tel:{{ store.contacts.phone }}">{{ store.contacts.phone }}</a>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
+            <div class="footer-col footer-about">
+                <a href="{{ store.url }}" class="footer-logo-link">
+                    <img src="{{ store.logo|cdn(175) }}" class="footer-logo" alt="{{ store.name }}" width="120" height="35">
+                </a>
+                {% if store.description %}
+                <p class="footer-desc">{{ store.description|raw }}</p>
+                {% endif %}
+                
+                {# Social Icons #}
+                <salla-social class="footer-social"></salla-social>
             </div>
 
-            {# Quick Links #}
-            <div class="col-lg-2 col-md-3 col-sm-6">
-                <div class="widget">
-                    <h4 class="widget-title">{{ 'روابط سريعة' | trans }}</h4>
-                    <ul class="widget-list">
-                        <li><a href="{{ store.url }}">{{ 'الرئيسية' | trans }}</a></li>
-                        <li><a href="{{ 'offers' | route }}">{{ 'التخفيضات' | trans }}</a></li>
-                        <li><a href="{{ 'cart' | route }}">{{ 'سلة التسوق' | trans }}</a></li>
-                        <li><a href="{{ 'customer.account' | route }}">{{ 'حسابي' | trans }}</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            {# Categories #}
-            <div class="col-lg-2 col-md-3 col-sm-6">
-                <div class="widget">
-                    <h4 class="widget-title">{{ 'التصنيفات' | trans }}</h4>
-                    <ul class="widget-list">
-                        {% for category in store.footer.categories|slice(0,5) %}
-                        <li><a href="{{ category.url }}">{{ category.name }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            </div>
-
-            {# Policies - Uses store's legal pages #}
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="widget">
-                    <h4 class="widget-title">{{ 'السياسات' | trans }}</h4>
-                    <ul class="widget-list">
-                        {% for page in store.footer.pages|slice(0,5) %}
-                        <li><a href="{{ page.url }}">{{ page.name }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </div>
+            {# Footer Menu - Pages/Links #}
+            <div class="footer-col">
+                <h4 class="widget-title">{{ trans('blocks.footer.pages_links') }}</h4>
+                <salla-menu source="footer"></salla-menu>
             </div>
 
             {# Contact Info #}
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="widget">
-                    <h4 class="widget-title">{{ 'تواصل معنا' | trans }}</h4>
-                    <ul class="widget-list contact-list">
-                        {% if store.contacts.email %}
-                        <li>
-                            <i class="icon-envelope"></i>
-                            <a href="mailto:{{ store.contacts.email }}">{{ store.contacts.email }}</a>
-                        </li>
-                        {% endif %}
-                        {% if store.contacts.whatsapp %}
-                        <li>
-                            <i class="icon-whatsapp"></i>
-                            <a href="https://wa.me/{{ store.contacts.whatsapp }}" target="_blank">{{ 'واتساب' | trans }}</a>
-                        </li>
-                        {% endif %}
-                    </ul>
-                </div>
+            <div class="footer-col">
+                <salla-contacts></salla-contacts>
+            </div>
+
+            {# App Icons #}
+            <div class="footer-col">
+                <salla-apps-icons></salla-apps-icons>
             </div>
         </div>
     </div>
 
     {# Footer Bottom #}
     <div class="footer-bottom">
-        <div class="container">
-            <p class="footer-copyright">
-                {{ 'جميع الحقوق محفوظة' | trans }} © {{ 'now'|date('Y') }} {{ store.name }}
-            </p>
-
-            {# Social Media Links #}
-            <div class="social-icons social-icons-color">
-                <span class="social-label">{{ 'تابعنا' | trans }}</span>
-                {% if store.social.twitter %}
-                <a href="{{ store.social.twitter }}" class="social-icon social-twitter" title="Twitter" target="_blank">
-                    <i class="icon-twitter"></i>
-                </a>
-                {% endif %}
-                {% if store.social.instagram %}
-                <a href="{{ store.social.instagram }}" class="social-icon social-instagram" title="Instagram" target="_blank">
-                    <i class="icon-instagram"></i>
-                </a>
-                {% endif %}
-                {% if store.social.snapchat %}
-                <a href="{{ store.social.snapchat }}" class="social-icon social-snapchat" title="Snapchat" target="_blank">
-                    <i class="icon-snapchat"></i>
-                </a>
-                {% endif %}
-                {% if store.social.facebook %}
-                <a href="{{ store.social.facebook }}" class="social-icon social-facebook" title="Facebook" target="_blank">
-                    <i class="icon-facebook-f"></i>
-                </a>
-                {% endif %}
-                {% if store.social.youtube %}
-                <a href="{{ store.social.youtube }}" class="social-icon social-youtube" title="YouTube" target="_blank">
-                    <i class="icon-youtube"></i>
-                </a>
-                {% endif %}
-            </div>
+        <div class="container footer-bottom-inner">
+            <span class="footer-copyright">{% hook copyright %}</span>
+            <salla-payments></salla-payments>
         </div>
     </div>
 </footer>
 
 {# Back to Top Button #}
-<button id="scroll-top" title="{{ 'العودة للأعلى' | trans }}"><i class="icon-arrow-up"></i></button>
+<button id="scroll-top" title="Back to Top"><i class="icon-arrow-up"></i></button>
 
 <style>
 /* Molla Footer Styles */
@@ -136,10 +57,26 @@
     padding-top: 40px;
 }
 
+.molla-footer .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
 .molla-footer .footer-logo {
     max-height: 40px;
     width: auto;
     margin-bottom: 20px;
+}
+
+.molla-footer .footer-desc {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.molla-footer .footer-social {
+    margin-top: 20px;
 }
 
 .molla-footer .widget-title {
@@ -152,62 +89,13 @@
     display: inline-block;
 }
 
-.molla-footer .widget-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.molla-footer .widget-list li {
-    margin-bottom: 10px;
-}
-
-.molla-footer .widget-list a {
-    color: #666;
-    transition: color 0.3s;
-}
-
-.molla-footer .widget-list a:hover {
-    color: var(--color-primary);
-}
-
-.molla-footer .widget-about p {
-    color: #666;
-    margin-bottom: 20px;
-    line-height: 1.7;
-}
-
-.molla-footer .widget-about-title {
-    display: block;
-    font-size: 13px;
-    color: #999;
-    margin-bottom: 5px;
-}
-
-.molla-footer .phone-info a {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--color-primary);
-}
-
-.molla-footer .contact-list li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.molla-footer .contact-list i {
-    color: var(--color-primary);
-    font-size: 18px;
-}
-
 .molla-footer .footer-bottom {
     background: #f8f9fa;
     padding: 20px 0;
     margin-top: 40px;
 }
 
-.molla-footer .footer-bottom .container {
+.molla-footer .footer-bottom-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -216,46 +104,9 @@
 }
 
 .molla-footer .footer-copyright {
-    margin: 0;
     color: #666;
     font-size: 14px;
 }
-
-.molla-footer .social-icons {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.molla-footer .social-label {
-    margin-inline-end: 10px;
-    color: #666;
-    font-size: 14px;
-}
-
-.molla-footer .social-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 16px;
-    transition: transform 0.3s, opacity 0.3s;
-}
-
-.molla-footer .social-icon:hover {
-    transform: translateY(-3px);
-    opacity: 0.9;
-}
-
-.molla-footer .social-twitter { background: #1da1f2; }
-.molla-footer .social-instagram { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
-.molla-footer .social-facebook { background: #1877f2; }
-.molla-footer .social-youtube { background: #ff0000; }
-.molla-footer .social-snapchat { background: #fffc00; color: #333; }
-.molla-footer .social-whatsapp { background: #25d366; }
 
 /* Scroll to top button */
 #scroll-top {
@@ -288,9 +139,13 @@
 }
 
 @media (max-width: 767px) {
-    .molla-footer .footer-bottom .container {
+    .molla-footer .footer-bottom-inner {
         flex-direction: column;
         text-align: center;
+    }
+    
+    .molla-footer .footer-content {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -298,18 +153,19 @@
 <script>
 // Scroll to top functionality
 document.addEventListener('DOMContentLoaded', function() {
-    const scrollBtn = document.getElementById('scroll-top');
-    
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 300) {
-            scrollBtn.classList.add('show');
-        } else {
-            scrollBtn.classList.remove('show');
-        }
-    });
-    
-    scrollBtn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    var scrollBtn = document.getElementById('scroll-top');
+    if (scrollBtn) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 });
 </script>
