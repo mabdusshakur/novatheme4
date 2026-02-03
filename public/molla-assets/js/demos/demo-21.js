@@ -1,0 +1,1 @@
+$(document).ready(function(){"use strict";$(".notify-action a").on("click",function(){$(".notification").css("display","none")})});

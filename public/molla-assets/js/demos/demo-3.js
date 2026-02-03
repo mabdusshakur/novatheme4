@@ -1,0 +1,1 @@
+$(document).ready(function(){"use strict";$.fn.countdown&&$(".deal-countdown").each(function(){var n=$(this),e=n.data("until");n.data("compact"),n.countdown({until:e,format:"HMS",padZeroes:!0,labels:["years","months","weeks","days","hours","minutes","seconds"],labels1:["year","month","week","day","hour","minutes","second"]})})});
