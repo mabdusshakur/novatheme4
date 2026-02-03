@@ -66,7 +66,31 @@ module.exports = {
         new MiniCssExtractPlugin(),
         new CopyPlugin({patterns: [
             {from: asset('images'), to: public('images')},
-            {from: path.resolve('molla-eCommerce-html-template/assets'), to: public('molla-assets')},
+            // Molla CSS files (essential)
+            {from: path.resolve('molla-eCommerce-html-template/assets/css/bootstrap.min.css'), to: public('molla-assets/css')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/css/style.css'), to: public('molla-assets/css')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/css/plugins'), to: public('molla-assets/css/plugins')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/css/skins/skin-demo-21.css'), to: public('molla-assets/css/skins')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/css/demos/demo-21.css'), to: public('molla-assets/css/demos')},
+            // Molla JS files (essential)
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/jquery.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/bootstrap.bundle.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/jquery.hoverIntent.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/jquery.waypoints.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/superfish.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/owl.carousel.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/imagesloaded.pkgd.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/isotope.pkgd.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/wNumb.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/nouislider.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/bootstrap-input-spinner.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/jquery.magnific-popup.min.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/main.js'), to: public('molla-assets/js')},
+            {from: path.resolve('molla-eCommerce-html-template/assets/js/demos/demo-21.js'), to: public('molla-assets/js/demos')},
+            // Molla Fonts (essential for icons)
+            {from: path.resolve('molla-eCommerce-html-template/assets/fonts'), to: public('molla-assets/fonts')},
+            // Molla Vendor (Line Awesome icons)
+            {from: path.resolve('molla-eCommerce-html-template/assets/vendor'), to: public('molla-assets/vendor')},
         ]}),
     ],
     optimization: {

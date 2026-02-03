@@ -1059,6 +1059,331 @@
                     "maxLength": 30
                 }
             ]
+        },
+        {
+            "key": "molla-hero-slider-001",
+            "title": {
+                "en": "Molla Hero Slider",
+                "ar": "سلايدر مولا الرئيسي"
+            },
+            "icon": "sicon-image-carousel",
+            "path": "home.molla-hero-slider",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "static-desc",
+                    "value": "<div style='background:#f0f4f8;padding:15px;border-radius:8px;margin-bottom:15px;'><strong>سلايدر الصور الرئيسي بتصميم مولا</strong><br/>أضف صور البنرات مع النصوص والروابط</div>"
+                },
+                {
+                    "id": "slides",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 10,
+                    "label": "الشرائح",
+                    "item_label": "شريحة",
+                    "value": [
+                        {
+                            "slides.image": "https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg",
+                            "slides.subtitle": "موسم جديد",
+                            "slides.title": "تشكيلة رياضية",
+                            "slides.description": "خصم يصل إلى 30%",
+                            "slides.button_text": "تسوق الآن",
+                            "slides.button_url": ""
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "type": "string",
+                            "icon": "sicon-image",
+                            "value": null,
+                            "id": "slides.image",
+                            "label": "صورة الشريحة",
+                            "format": "image",
+                            "required": true,
+                            "description": "* المقاس المناسب للصورة هو 1920×800 بكسل"
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-format-text-alt",
+                            "label": "نص فرعي",
+                            "multilanguage": true,
+                            "id": "slides.subtitle",
+                            "value": null,
+                            "required": false,
+                            "format": "text",
+                            "placeholder": "مثال: موسم جديد",
+                            "maxLength": 50
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-format-text-alt",
+                            "label": "العنوان الرئيسي",
+                            "multilanguage": true,
+                            "id": "slides.title",
+                            "value": null,
+                            "required": false,
+                            "format": "text",
+                            "placeholder": "العنوان الرئيسي",
+                            "maxLength": 100
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-typography",
+                            "label": "نص العرض/السعر",
+                            "multilanguage": true,
+                            "id": "slides.description",
+                            "value": null,
+                            "format": "text",
+                            "required": false,
+                            "placeholder": "مثال: خصم 30%",
+                            "maxLength": 100
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-format-text-alt",
+                            "label": "نص الزر",
+                            "multilanguage": true,
+                            "id": "slides.button_text",
+                            "value": "تسوق الآن",
+                            "required": false,
+                            "format": "text",
+                            "maxLength": 30
+                        },
+                        {
+                            "type": "items",
+                            "icon": "sicon-link",
+                            "label": "رابط الزر",
+                            "id": "slides.button_url",
+                            "value": null,
+                            "required": false,
+                            "format": "variable-list",
+                            "searchable": true,
+                            "source": "custom",
+                            "sources": [
+                                {"label": "تصنيف", "key": "categories", "value": "categories"},
+                                {"label": "منتج", "key": "products", "value": "products"},
+                                {"label": "التخفيضات", "key": "offers_link", "value": "offers_link"},
+                                {"label": "رابط خارجي", "key": "custom", "value": "custom"}
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "molla-banners-001",
+            "title": {
+                "en": "Molla Banners Grid",
+                "ar": "بنرات مولا"
+            },
+            "icon": "sicon-layout-grid-rearrange",
+            "path": "home.molla-banners",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "static-desc",
+                    "value": "<div style='background:#f0f4f8;padding:15px;border-radius:8px;margin-bottom:15px;'><strong>شبكة البنرات بتصميم مولا</strong><br/>أضف حتى 6 بنرات بتصميم جذاب</div>"
+                },
+                {
+                    "id": "banners",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 6,
+                    "label": "البنرات",
+                    "item_label": "بنر",
+                    "value": [
+                        {
+                            "banners.image": "https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg",
+                            "banners.subtitle": "الأكثر مبيعاً",
+                            "banners.title": "ملابس رياضية",
+                            "banners.url": ""
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "type": "string",
+                            "icon": "sicon-image",
+                            "value": null,
+                            "id": "banners.image",
+                            "label": "صورة البنر",
+                            "format": "image",
+                            "required": true,
+                            "description": "* المقاس المناسب للصورة هو 400×500 بكسل"
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-format-text-alt",
+                            "label": "نص فرعي",
+                            "multilanguage": true,
+                            "id": "banners.subtitle",
+                            "value": null,
+                            "required": false,
+                            "format": "text",
+                            "maxLength": 50
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-format-text-alt",
+                            "label": "العنوان",
+                            "multilanguage": true,
+                            "id": "banners.title",
+                            "value": null,
+                            "required": false,
+                            "format": "text",
+                            "maxLength": 100
+                        },
+                        {
+                            "type": "items",
+                            "icon": "sicon-link",
+                            "label": "الرابط",
+                            "id": "banners.url",
+                            "value": null,
+                            "required": false,
+                            "format": "variable-list",
+                            "searchable": true,
+                            "source": "custom",
+                            "sources": [
+                                {"label": "تصنيف", "key": "categories", "value": "categories"},
+                                {"label": "منتج", "key": "products", "value": "products"},
+                                {"label": "التخفيضات", "key": "offers_link", "value": "offers_link"},
+                                {"label": "رابط خارجي", "key": "custom", "value": "custom"}
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "molla-wide-banner-001",
+            "title": {
+                "en": "Molla Wide Banner",
+                "ar": "بنر مولا عريض"
+            },
+            "icon": "sicon-image",
+            "path": "home.molla-wide-banner",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "static-desc",
+                    "value": "<div style='background:#f0f4f8;padding:15px;border-radius:8px;margin-bottom:15px;'><strong>بنر عريض بتصميم مولا</strong><br/>مناسب للعروض والتخفيضات</div>"
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-image",
+                    "value": "https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg",
+                    "id": "image",
+                    "label": "صورة البنر",
+                    "format": "image",
+                    "required": true,
+                    "description": "* المقاس المناسب للصورة هو 1200×400 بكسل"
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "label": "نص فرعي",
+                    "multilanguage": true,
+                    "id": "subtitle",
+                    "value": "عرض محدود",
+                    "required": false,
+                    "format": "text",
+                    "maxLength": 50
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "id": "title",
+                    "value": "خصم يصل إلى 40%",
+                    "required": false,
+                    "format": "text",
+                    "maxLength": 100
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-link",
+                    "label": "الرابط",
+                    "id": "url",
+                    "value": null,
+                    "required": false,
+                    "format": "variable-list",
+                    "searchable": true,
+                    "source": "custom",
+                    "sources": [
+                        {"label": "تصنيف", "key": "categories", "value": "categories"},
+                        {"label": "منتج", "key": "products", "value": "products"},
+                        {"label": "التخفيضات", "key": "offers_link", "value": "offers_link"},
+                        {"label": "رابط خارجي", "key": "custom", "value": "custom"}
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "molla-newsletter-001",
+            "title": {
+                "en": "Molla Newsletter",
+                "ar": "نشرة مولا البريدية"
+            },
+            "icon": "sicon-mail",
+            "path": "home.molla-newsletter",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "static-desc",
+                    "value": "<div style='background:#f0f4f8;padding:15px;border-radius:8px;margin-bottom:15px;'><strong>قسم الاشتراك في النشرة البريدية</strong><br/>مع خيار إضافة صورة خلفية</div>"
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-image",
+                    "value": null,
+                    "id": "background_image",
+                    "label": "صورة الخلفية (اختياري)",
+                    "format": "image",
+                    "required": false,
+                    "description": "* المقاس المناسب للصورة هو 1920×400 بكسل"
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "id": "title",
+                    "value": "اشترك في نشرتنا البريدية",
+                    "required": false,
+                    "format": "text",
+                    "maxLength": 100
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-typography",
+                    "label": "الوصف",
+                    "multilanguage": true,
+                    "id": "description",
+                    "value": "احصل على أحدث العروض والتخفيضات",
+                    "format": "textarea",
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "label": "نص الزر",
+                    "multilanguage": true,
+                    "id": "button_text",
+                    "value": "اشترك",
+                    "required": false,
+                    "format": "text",
+                    "maxLength": 30
+                }
+            ]
         }
     ],
     "support_url": null,

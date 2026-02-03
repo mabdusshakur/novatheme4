@@ -1,0 +1,51 @@
+{#
+| Variable                       | Type     | Description                                                                  |
+|--------------------------------|----------|------------------------------------------------------------------------------|
+| component                      | object   | Contains merchant settings for fields from twilight.json `component` section |
+| component.slides[].image       | string   | Image url uploaded by merchant                                              |
+| component.slides[].subtitle    | ?string  | Small text above title                                                      |
+| component.slides[].title       | ?string  | Main heading                                                                |
+| component.slides[].description | ?string  | Price/offer text                                                            |
+| component.slides[].button_text | ?string  | CTA button text                                                             |
+| component.slides[].button_url  | ?string  | CTA button link                                                             |
+| position                       | int      | Sorting number start from zero                                               |
+#}
+<section class="s-block molla-hero-slider">
+    <div class="intro-slider-container mb-5">
+        <salla-slider 
+            id="molla-intro-slider-{{ position }}"
+            auto-play
+            slider-config='{"lazy": "false"}'
+            {{ component.slides|length > 1 ? '' : 'show-controls="false"' }}
+            type="fullwidth">
+            <div slot="items">
+                {% for slide in component.slides %}
+                    <div class="swiper-slide intro-slide" style="background-image: url({{ slide.image }});">
+                        <div class="container intro-content">
+                            <div class="row justify-content-end">
+                                <div class="col-auto">
+                                    <div class="intro">
+                                        {% if slide.subtitle %}
+                                            <div class="title">{{ slide.subtitle }}</div>
+                                        {% endif %}
+                                        <div class="content">
+                                            {% if slide.title %}
+                                                <h3>{{ slide.title }}</h3>
+                                            {% endif %}
+                                            {% if slide.description %}
+                                                <div class="intro-price">{{ slide.description }}</div>
+                                            {% endif %}
+                                            {% if slide.button_text %}
+                                                <a href="{{ slide.button_url ?: store.url }}" class="btn btn-primary">{{ slide.button_text }}</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </salla-slider>
+    </div>
+</section>

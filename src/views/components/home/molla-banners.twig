@@ -1,0 +1,34 @@
+{#
+| Variable                      | Type     | Description                                                                  |
+|-------------------------------|----------|------------------------------------------------------------------------------|
+| component                     | object   | Contains merchant settings for fields from twilight.json `component` section |
+| component.banners[].image     | string   | Image url uploaded by merchant                                              |
+| component.banners[].subtitle  | ?string  | Small caption text                                                          |
+| component.banners[].title     | ?string  | Main banner title                                                           |
+| component.banners[].url       | ?string  | Link URL                                                                    |
+| position                      | int      | Sorting number start from zero                                               |
+#}
+<section class="s-block molla-banners">
+    <div class="container">
+        <div class="row">
+            {% for banner in component.banners %}
+                <div class="col-md-4 mb-3">
+                    <div class="banner banner-overlay">
+                        <a href="{{ banner.url ?: store.url }}">
+                            <img src="{{ banner.image }}" alt="{{ banner.title ?: 'Banner' }}" class="w-100">
+                        </a>
+                        <div class="banner-content">
+                            {% if banner.subtitle %}
+                                <h4 class="banner-subtitle">{{ banner.subtitle }}</h4>
+                            {% endif %}
+                            {% if banner.title %}
+                                <h3 class="banner-title">{{ banner.title }}</h3>
+                            {% endif %}
+                            <a href="{{ banner.url ?: store.url }}" class="banner-link">{{ 'تسوق الآن' | trans }}</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

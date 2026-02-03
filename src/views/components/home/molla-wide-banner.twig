@@ -1,0 +1,28 @@
+{#
+| Variable                     | Type     | Description                                                                  |
+|------------------------------|----------|------------------------------------------------------------------------------|
+| component                    | object   | Contains merchant settings for fields from twilight.json `component` section |
+| component.image              | string   | Banner image url uploaded by merchant                                       |
+| component.subtitle           | ?string  | Small caption text                                                          |
+| component.title              | ?string  | Main banner title                                                           |
+| component.url                | ?string  | Link URL                                                                    |
+| position                     | int      | Sorting number start from zero                                               |
+#}
+<section class="s-block molla-wide-banner">
+    <div class="container mt-4">
+        <div class="banner banner-big">
+            <a href="{{ component.url ?: store.url }}">
+                <img src="{{ component.image }}" alt="{{ component.title ?: 'Banner' }}" class="w-100">
+            </a>
+            <div class="banner-content">
+                {% if component.subtitle %}
+                    <h4 class="banner-subtitle">{{ component.subtitle }}</h4>
+                {% endif %}
+                {% if component.title %}
+                    <h3 class="banner-title">{{ component.title }}</h3>
+                {% endif %}
+                <a href="{{ component.url ?: store.url }}" class="banner-link">{{ 'تسوق الآن' | trans }}</a>
+            </div>
+        </div>
+    </div>
+</section>

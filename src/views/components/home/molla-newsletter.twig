@@ -1,0 +1,32 @@
+{#
+| Variable                     | Type     | Description                                                                  |
+|------------------------------|----------|------------------------------------------------------------------------------|
+| component                    | object   | Contains merchant settings for fields from twilight.json `component` section |
+| component.background_image   | ?string  | Background image url (optional)                                             |
+| component.title              | ?string  | Newsletter section title                                                    |
+| component.description        | ?string  | Newsletter description text                                                 |
+| component.button_text        | ?string  | Subscribe button text                                                       |
+| position                     | int      | Sorting number start from zero                                               |
+#}
+<section class="s-block molla-newsletter">
+    <div class="cta cta-horizontal cta-horizontal-box bg-image" {% if component.background_image %}style="background-image: url({{ component.background_image }});"{% endif %}>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="cta-title">{{ component.title ?: 'اشترك في نشرتنا البريدية' }}</h3>
+                    <p class="cta-desc">{{ component.description ?: 'احصل على أحدث العروض والتخفيضات' }}</p>
+                </div>
+                <div class="col-lg-4">
+                    <salla-newsletter-subscription>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="{{ 'البريد الإلكتروني' | trans }}" aria-label="Email Address" name="email">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="submit">{{ component.button_text ?: 'اشترك' }}</button>
+                            </div>
+                        </div>
+                    </salla-newsletter-subscription>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

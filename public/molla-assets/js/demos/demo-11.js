@@ -1,1 +1,0 @@
-$(document).ready(function(){"use strict";$(".filter-toggler").on("click",function(e){$(this).toggleClass("active"),$(".product-filter").fadeToggle("fast"),$(".widget-filter-area").slideToggle("500"),e.preventDefault()}),$(".widget-filter-clear").on("click",function(e){$(".widget-filter-area").find("input[type=checkbox]").prop("checked",!1),e.preventDefault()})});
